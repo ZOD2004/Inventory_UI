@@ -39,6 +39,8 @@ public class CurrentStock extends VerticalLayout{
     }
 
     private void loadTreeGrid() {
+        warehouseMap.clear();
+        reorderMap.clear();
 
         List<ProductReorderNode> totalReorder = currentStockService.getReorderQuantity();
         for (ProductReorderNode node : totalReorder) {
@@ -56,14 +58,23 @@ public class CurrentStock extends VerticalLayout{
             String pName = (String) row[3];
             Number stockNum = (Number) row[4];
             Long stock = stockNum != null ? stockNum.longValue() : 0L;
+            Long sqUnit = ((Number) row[5]).longValue();
+            Long capacity = ((Number) row[6]).longValue();
 
             InventoryNode warehouseNode = warehouseMap.computeIfAbsent(wId, id -> {
                 InventoryNode w = new InventoryNode();
                 w.setWarehouseId(id);
                 w.setWarehouseName(wName);
+                w.setWarehouseCap(capacity);
+                w.setTotalOccupied(0L);
                 w.setIsWarehouse(true);
                 return w;
             });
+
+            Long productSpace = stock * sqUnit;
+            warehouseNode.setTotalOccupied(warehouseNode.getTotalOccupied() + productSpace);
+
+
             InventoryNode productNode = new InventoryNode();
             productNode.setProductId(pId);
             productNode.setWarehouseId(wId);
@@ -73,28 +84,45 @@ public class CurrentStock extends VerticalLayout{
 
             warehouseNode.getChildren().add(productNode);
         }
+        setColorToTreeGridChild();
         treeGrid.setItems(
                 warehouseMap.values(),
                 InventoryNode::getChildren
         );
     }
 
+    private void setColorToTreeGridChild() {
+        treeGrid.setPartNameGenerator(node -> {
+            if (node.getIsWarehouse()) {
+                return null;
+            }
+            String key = node.getWarehouseId()+"-"+node.getProductId();
+            Long reorderPoint = reorderMap.get(key);
+            Long stock = node.getCurrentStock();
 
+            if (reorderPoint == null) return "status-red";
+
+            if (stock < reorderPoint || stock == 0) {
+                return "status-red";
+            } else if (stock >= reorderPoint + 10) {
+                return "status-green";
+            } else {
+                return "status-yellow";
+            }
+        });
+    }
 
     private void createTreeGrid() {
         treeGrid.addHierarchyColumn(node ->
                 node.getIsWarehouse() ? node.getWarehouseName() : node.getProductName()
         ).setHeader("Name");
 
-//        treeGrid.addColumn(InventoryNode::getCurrentStock)
-//                .setHeader("Stock");
-
         treeGrid.addColumn(node->{
                     if(node.getIsWarehouse()){
-                        return node.getWarehouseCap();
+                        return node.getTotalOccupied() + " / " + node.getWarehouseCap();
                     }
                     else{
-                        return node.getCurrentStock();
+                        return String.valueOf(node.getCurrentStock());
                     }
                 })
                 .setHeader("Capacity / Stock");

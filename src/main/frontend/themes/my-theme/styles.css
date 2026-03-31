@@ -1,16 +1,15 @@
-/* Target the cells within the rows with these classes */
-.vaadin-grid-cell.status-red {
+vaadin-grid::part(status-red) {
     background-color: #ffcccc;
     color: #cc0000;
     font-weight: bold;
 }
 
-.vaadin-grid-cell.status-yellow {
+vaadin-grid::part(status-yellow) {
     background-color: #fff9c4;
     color: #856404;
 }
 
-.vaadin-grid-cell.status-green {
+vaadin-grid::part(status-green) {
     background-color: #d4edda;
     color: #155724;
 }

@@ -17,6 +17,7 @@ public class InventoryNode {
     private Long currentStock;
     private Long warehouseCap;
     private boolean isWarehouse;
+    private Long totalOccupied;
     private List<InventoryNode> children = new ArrayList<>();
 
 
