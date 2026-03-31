@@ -1,5 +1,6 @@
 package com.example.repository;
 
+import com.example.dto.ProductReorderNode;
 import com.example.entity.Warehouses;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -25,8 +26,21 @@ public interface WarehouseRepository extends JpaRepository<Warehouses,Long> {
 	LEFT JOIN task_stock_adjustments sa ON sa.warehouse_id = w.warehouse_id AND sa.product_id = p.product_id
 	GROUP BY w.warehouse_id,w.warehouse_name,p.product_id,p.product_name
 	ORDER BY w.warehouse_id,p.product_id;
-"""
+""",
+            countQuery = """
+        SELECT COUNT(*) 
+        FROM task_warehouses
+    """
             ,nativeQuery = true)
     List<Object[]> getWarehouseStockView();
+
+    @Query(value = "SELECT " +
+            "b.warehouse_id AS warehouseId, " +
+            "p.product_id AS productId, " +
+            "p.reorder_quantity AS reorderQuantity " +
+            "FROM task_products p " +
+            "JOIN task_stock_balances b ON p.product_id = b.product_id",
+            nativeQuery = true)
+    List<ProductReorderNode> getReorderQuantity();
 }
 

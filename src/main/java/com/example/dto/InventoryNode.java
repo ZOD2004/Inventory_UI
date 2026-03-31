@@ -1,13 +1,12 @@
 package com.example.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Data
+@Getter
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
 public class InventoryNode {
@@ -16,11 +15,16 @@ public class InventoryNode {
     private Long productId;
     private String productName;
     private Long currentStock;
+    private Long warehouseCap;
     private boolean isWarehouse;
     private List<InventoryNode> children = new ArrayList<>();
 
 
     public void setIsWarehouse(boolean b) {
         isWarehouse = b;
+    }
+
+    public boolean getIsWarehouse() {
+        return isWarehouse;
     }
 }
