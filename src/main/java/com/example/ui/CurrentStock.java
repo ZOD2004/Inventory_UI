@@ -4,6 +4,7 @@ import com.example.dto.InventoryNode;
 import com.example.dto.ProductReorderNode;
 import com.example.service.CurrentStockService;
 import com.vaadin.flow.component.dependency.CssImport;
+import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -17,7 +18,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-@Route("/stock/current")
+@Route(value = "stock/current", layout = MainLayout.class)
 @PageTitle("Current-Stocks")
 @CssImport("./themes/my-theme/styles.css")
 public class CurrentStock extends VerticalLayout{
@@ -89,6 +90,7 @@ public class CurrentStock extends VerticalLayout{
                 warehouseMap.values(),
                 InventoryNode::getChildren
         );
+        treeGrid.addThemeVariants(GridVariant.AURA_ROW_STRIPES);
     }
 
     private void setColorToTreeGridChild() {

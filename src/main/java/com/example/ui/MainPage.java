@@ -16,25 +16,24 @@ import com.vaadin.flow.router.Route;
 
 import java.time.LocalDateTime;
 
-@Route("/dashboard")
+@Route(value = "dashboard", layout = MainLayout.class)
 @PageTitle("DashBoard")
-public class MainPage extends HorizontalLayout {
+public class MainPage extends VerticalLayout {
     private DashBoardService dashBoardService;
 
-    private SideNav nav;
+
     Grid<StockSummary> grid = new Grid<>();
     Button refreshButton;
     public MainPage(DashBoardService dashBoardService){
-        nav = new SideNav();
+
         this.dashBoardService=dashBoardService;
         H1 name = new H1("Live Movement");
         createRefreshButton();
         setHeightFull();
         setSizeFull();
-        createSideNav();
         createStockSummaryGrid();
         loadStockSummaryGrid();
-        add(nav,new VerticalLayout(name,refreshButton,grid));
+        add(name,refreshButton,grid);
     }
 
     private void createRefreshButton() {
@@ -77,40 +76,6 @@ public class MainPage extends HorizontalLayout {
         grid.addColumn(StockSummary::getCurrentStock)
                 .setHeader("currentStock")
                 .setSortProperty("currentStock");
-    }
-
-    private void createSideNav() {
-
-        SideNavItem dashboard = new SideNavItem("Dashboard", "/dashboard", VaadinIcon.DASHBOARD.create());
-        nav.addItem(dashboard);
-
-        SideNavItem inventory = new SideNavItem("Inventory");
-        inventory.setPrefixComponent(VaadinIcon.PACKAGE.create());
-        inventory.addItem(new SideNavItem("Current Stock", "/stock/current"));
-        inventory.addItem(new SideNavItem("Below Reorder", "/stock/reorder"));
-        nav.addItem(inventory);
-
-
-        SideNavItem movements = new SideNavItem("Multi-Warehouse Movements");
-        movements.setPrefixComponent(VaadinIcon.TRUCK.create());
-        movements.addItem(new SideNavItem("Transfers", "/movements/transfers"));
-        movements.addItem(new SideNavItem("Frequent Products", "/movements/frequent"));
-        movements.addItem(new SideNavItem("No Movement", "/movements/dead"));
-        nav.addItem(movements);
-
-
-        SideNavItem adjustments = new SideNavItem("Adjustments");
-        adjustments.setPrefixComponent(VaadinIcon.EDIT.create());
-        adjustments.addItem(new SideNavItem("Adjustments", "/adjustments/all"));
-        adjustments.addItem(new SideNavItem("Negative Stock", "/adjustments/negative"));
-        nav.addItem(adjustments);
-
-
-        SideNavItem insights = new SideNavItem("Insights");
-        insights.setPrefixComponent(VaadinIcon.CHART_LINE.create());
-        insights.addItem(new SideNavItem("Dead Stock", "/insights/dead"));
-        insights.addItem(new SideNavItem("Received Not Issued", "/insights/pending"));
-        nav.addItem(insights);
     }
 
 }
