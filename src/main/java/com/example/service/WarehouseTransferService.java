@@ -20,8 +20,7 @@ public class WarehouseTransferService {
         this.stockTransferDetailRepository = stockTransferDetailRepository;
     }
 
-    public Page<TransferDto> getTransferGrid(int currentPage, int pageSize, int days) {
-        Pageable pageable = PageRequest.of(currentPage, pageSize);
+    public Page<TransferDto> getTransferGrid(Pageable pageable,int days) {
 
         Page<TransferProjection> rawData = stockTransferDetailRepository.transferDetailByDate(pageable, days);
 

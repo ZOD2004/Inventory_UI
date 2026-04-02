@@ -11,6 +11,8 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.NumberField;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
+import com.vaadin.flow.spring.data.VaadinSpringDataHelpers;
+import org.springframework.data.domain.Pageable;
 
 import java.time.LocalDate;
 
@@ -84,11 +86,9 @@ public class WarehouseTransfer extends VerticalLayout implements RefreshBotton {
     @Override
     public void loadGrid() {
         grid.setItems(query -> {
-            int offset = query.getOffset();
-            int limit = query.getLimit();
-
+            Pageable pageable = VaadinSpringDataHelpers.toSpringPageRequest(query);
             return warehouseTransferService
-                    .getTransferGrid(offset / limit, limit, currentSearchValue)
+                    .getTransferGrid(pageable,currentSearchValue)
                     .stream();
         });
 

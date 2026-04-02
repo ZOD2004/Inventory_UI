@@ -19,7 +19,7 @@ public interface StockTransferDetailRepository extends JpaRepository<StockTransf
             sw.warehouse_name AS sourceWarehouse, 
             dw.warehouse_name AS destinationWarehouse, 
             p.product_name AS productName, 
-            tran.quantity AS quantity, 
+            tran.quantity AS quantity,
             mov.movement_date AS movementDate
         FROM task_stock_movements mov
         JOIN task_stock_transfer_details tran ON mov.movement_id = tran.movement_id
