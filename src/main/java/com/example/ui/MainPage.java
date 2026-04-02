@@ -2,15 +2,13 @@ package com.example.ui;
 
 import com.example.dto.StockSummary;
 import com.example.service.DashBoardService;
+import com.example.ui.util.RefreshBotton;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
-import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.component.sidenav.SideNav;
-import com.vaadin.flow.component.sidenav.SideNavItem;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 
@@ -18,38 +16,26 @@ import java.time.LocalDateTime;
 
 @Route(value = "dashboard", layout = MainLayout.class)
 @PageTitle("DashBoard")
-public class MainPage extends VerticalLayout {
+public class MainPage extends VerticalLayout implements RefreshBotton {
     private DashBoardService dashBoardService;
 
-
-    Grid<StockSummary> grid = new Grid<>();
     Button refreshButton;
+    Grid<StockSummary> grid = new Grid<>();
+
     public MainPage(DashBoardService dashBoardService){
 
         this.dashBoardService=dashBoardService;
         H1 name = new H1("Live Movement");
-        createRefreshButton();
+        refreshButton = createRefreshButton();
         setHeightFull();
         setSizeFull();
         createStockSummaryGrid();
-        loadStockSummaryGrid();
+        loadGrid();
         add(name,refreshButton,grid);
     }
 
-    private void createRefreshButton() {
-        refreshButton = new Button(new Icon(VaadinIcon.REFRESH));
-        refreshButton.getStyle().set("align-self", "flex-end");
-        refreshButton.getStyle().setBorderRadius("40px");
-        LocalDateTime lastUpdated = LocalDateTime.now();
-        refreshButton.setText("LastUpdated : "+lastUpdated);
-        refreshButton.addClickListener(event -> {
-            System.out.println("Refresh button clicked!");
-            refreshButton.setText("LastUpdated : "+LocalDateTime.now());
-            loadStockSummaryGrid();
-        });
-    }
-
-    private void loadStockSummaryGrid() {
+    @Override
+    public void loadGrid() {
         grid.setItems(query -> {
             int currentPage = query.getOffset() / query.getLimit();
             int pageSize = query.getLimit();

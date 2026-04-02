@@ -3,6 +3,8 @@ package com.example.ui;
 import com.example.dto.InventoryNode;
 import com.example.dto.ProductReorderNode;
 import com.example.service.CurrentStockService;
+import com.example.ui.util.RefreshBotton;
+import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.dependency.CssImport;
 import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.html.H1;
@@ -21,12 +23,13 @@ import java.util.Map;
 @Route(value = "stock/current", layout = MainLayout.class)
 @PageTitle("Current-Stocks")
 @CssImport("./themes/my-theme/styles.css")
-public class CurrentStock extends VerticalLayout{
+public class CurrentStock extends VerticalLayout implements RefreshBotton {
 
     TreeGrid<InventoryNode>treeGrid = new TreeGrid<>();
     Map<Long, InventoryNode> warehouseMap = new LinkedHashMap<>();
     List<Object[]> resultList;
     Map<String,Long> reorderMap = new LinkedHashMap<>();
+    Button refreshBtn;
 
     @Autowired
     private CurrentStockService currentStockService;
@@ -34,12 +37,18 @@ public class CurrentStock extends VerticalLayout{
     public CurrentStock(CurrentStockService currentStockService){
         this.currentStockService = currentStockService;
         add(new H1("currentStock"));
+
+        refreshBtn = createRefreshButton();
+        HorizontalLayout header = new HorizontalLayout(refreshBtn);
+        header.setWidthFull();
+        header.setJustifyContentMode(JustifyContentMode.END);
+        add(header);
         createTreeGrid();
-        loadTreeGrid();
+        loadGrid();
         add(treeGrid);
     }
 
-    private void loadTreeGrid() {
+    public void loadGrid() {
         warehouseMap.clear();
         reorderMap.clear();
 
@@ -90,7 +99,7 @@ public class CurrentStock extends VerticalLayout{
                 warehouseMap.values(),
                 InventoryNode::getChildren
         );
-        treeGrid.addThemeVariants(GridVariant.AURA_ROW_STRIPES);
+
     }
 
     private void setColorToTreeGridChild() {
@@ -128,10 +137,7 @@ public class CurrentStock extends VerticalLayout{
                     }
                 })
                 .setHeader("Capacity / Stock");
+        treeGrid.addThemeVariants(GridVariant.AURA_ROW_STRIPES);
     }
-
-
-
-
 
 }
