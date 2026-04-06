@@ -22,7 +22,7 @@ import java.util.Map;
 @Route(value = "stock/current", layout = MainLayout.class)
 @PageTitle("Current-Stocks")
 @CssImport("./themes/my-theme/styles.css")
-public class CurrentStock extends VerticalLayout implements RefreshButton {
+public class CurrentStock extends VerticalLayout implements RefreshButton{
 
     TreeGrid<InventoryNode>treeGrid = new TreeGrid<>();
     Map<Long, InventoryNode> warehouseMap = new LinkedHashMap<>();

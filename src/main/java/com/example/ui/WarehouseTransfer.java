@@ -3,6 +3,7 @@ package com.example.ui;
 import com.example.dto.TransferDto;
 import com.example.service.WarehouseTransferService;
 import com.example.ui.util.RefreshButton;
+import com.example.ui.util.ToggleButton;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.checkbox.Checkbox;
 import com.vaadin.flow.component.grid.Grid;
@@ -18,7 +19,7 @@ import org.springframework.data.domain.Pageable;
 //TODO: in StockTransferDetailRepository complete the count value and recheck the query in repo
 @PageTitle("WareHouse Transfer")
 @Route(value = "/movements/transfers",layout = MainLayout.class)
-public class WarehouseTransfer extends VerticalLayout implements RefreshButton {
+public class WarehouseTransfer extends VerticalLayout implements RefreshButton, ToggleButton {
 
     NumberField searchField;
     int currentSearchValue = 30;
@@ -33,7 +34,7 @@ public class WarehouseTransfer extends VerticalLayout implements RefreshButton {
     public WarehouseTransfer(WarehouseTransferService warehouseTransferService){
         this.warehouseTransferService = warehouseTransferService;
         setSizeFull();
-        createToggle();
+        showNonTransferred = createToggle();
         createHeaderLine();
         createGridStructure();
         createSearchField();
@@ -67,7 +68,8 @@ public class WarehouseTransfer extends VerticalLayout implements RefreshButton {
                 .setSortProperty("movementDate");
     }
 
-    private void createHeaderLine() {
+    @Override
+    public void createHeaderLine() {
         if (header1 == null) {
             header1 = new H1();
         }
@@ -115,15 +117,5 @@ public class WarehouseTransfer extends VerticalLayout implements RefreshButton {
                         .stream();
             });
         }
-    }
-
-
-    private void createToggle() {
-        showNonTransferred = new Checkbox("Show non-transferred products");
-
-        showNonTransferred.addValueChangeListener(event -> {
-            loadGrid();
-            createHeaderLine();
-        });
     }
 }
