@@ -6,7 +6,7 @@ import com.vaadin.flow.component.icon.VaadinIcon;
 
 import java.time.LocalDateTime;
 
-public interface RefreshBotton {
+public interface RefreshButton {
 
     void loadGrid();
 

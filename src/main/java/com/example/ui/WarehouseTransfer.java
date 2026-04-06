@@ -2,8 +2,9 @@ package com.example.ui;
 
 import com.example.dto.TransferDto;
 import com.example.service.WarehouseTransferService;
-import com.example.ui.util.RefreshBotton;
+import com.example.ui.util.RefreshButton;
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.checkbox.Checkbox;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
@@ -14,11 +15,10 @@ import com.vaadin.flow.router.Route;
 import com.vaadin.flow.spring.data.VaadinSpringDataHelpers;
 import org.springframework.data.domain.Pageable;
 
-import java.time.LocalDate;
-
+//TODO: in StockTransferDetailRepository complete the count value and recheck the query in repo
 @PageTitle("WareHouse Transfer")
 @Route(value = "/movements/transfers",layout = MainLayout.class)
-public class WarehouseTransfer extends VerticalLayout implements RefreshBotton {
+public class WarehouseTransfer extends VerticalLayout implements RefreshButton {
 
     NumberField searchField;
     int currentSearchValue = 30;
@@ -26,19 +26,22 @@ public class WarehouseTransfer extends VerticalLayout implements RefreshBotton {
     Button refreshButton;
     H1 header1;
     Grid<TransferDto>grid = new Grid<>();
+    Checkbox showNonTransferred;
 
     WarehouseTransferService warehouseTransferService;
 
     public WarehouseTransfer(WarehouseTransferService warehouseTransferService){
         this.warehouseTransferService = warehouseTransferService;
         setSizeFull();
+        createToggle();
         createHeaderLine();
         createGridStructure();
         createSearchField();
 
+
         refreshButton = createRefreshButton();
 
-        HorizontalLayout toolbar = new HorizontalLayout(searchField, refreshButton);
+        HorizontalLayout toolbar = new HorizontalLayout(searchField, showNonTransferred, refreshButton);
         toolbar.setWidthFull();
         toolbar.setJustifyContentMode(JustifyContentMode.BETWEEN);
 
@@ -68,7 +71,12 @@ public class WarehouseTransfer extends VerticalLayout implements RefreshBotton {
         if (header1 == null) {
             header1 = new H1();
         }
-        header1.setText("Transfer on last " + currentSearchValue + " days");
+        if(showNonTransferred.getValue()){
+            header1.setText("Non Transferred product on last " + currentSearchValue + " days");
+        }
+        else{
+            header1.setText("Transfer on last " + currentSearchValue + " days");
+        }
     }
 
     private void createSearchField() {
@@ -85,12 +93,37 @@ public class WarehouseTransfer extends VerticalLayout implements RefreshBotton {
 
     @Override
     public void loadGrid() {
-        grid.setItems(query -> {
-            Pageable pageable = VaadinSpringDataHelpers.toSpringPageRequest(query);
-            return warehouseTransferService
-                    .getTransferGrid(pageable,currentSearchValue)
-                    .stream();
-        });
+        grid.removeAllColumns();
+        if (showNonTransferred.getValue()) {
+            grid.addColumn(TransferDto::getProductId)
+                    .setHeader("Product ID");
+            grid.addColumn(TransferDto::getProductName)
+                    .setHeader("Product Name");
+            grid.setItems(query -> {
+                Pageable pageable = VaadinSpringDataHelpers.toSpringPageRequest(query);
+                return warehouseTransferService
+                        .getNonTransferredProducts(pageable,currentSearchValue)
+                        .stream();
+            });
 
+        } else {
+            createGridStructure();
+            grid.setItems(query -> {
+                Pageable pageable = VaadinSpringDataHelpers.toSpringPageRequest(query);
+                return warehouseTransferService
+                        .getTransferGrid(pageable, currentSearchValue)
+                        .stream();
+            });
+        }
+    }
+
+
+    private void createToggle() {
+        showNonTransferred = new Checkbox("Show non-transferred products");
+
+        showNonTransferred.addValueChangeListener(event -> {
+            loadGrid();
+            createHeaderLine();
+        });
     }
 }

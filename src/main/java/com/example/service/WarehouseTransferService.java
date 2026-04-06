@@ -9,6 +9,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
 import java.util.stream.Stream;
 
 @Service
@@ -22,11 +23,26 @@ public class WarehouseTransferService {
 
     public Page<TransferDto> getTransferGrid(Pageable pageable,int days) {
 
-        Page<TransferProjection> rawData = stockTransferDetailRepository.transferDetailByDate(pageable, days);
+        Page<TransferProjection> data = stockTransferDetailRepository.transferDetailByDate(pageable, days);
 
-        return rawData.map(p -> new TransferDto(
+        return data.map(p -> new TransferDto(
                 p.getSourceWarehouse(),
                 p.getDestinationWarehouse(),
+                p.getProductId(),
+                p.getProductName(),
+                p.getQuantity(),
+                p.getMovementDate()
+
+        ));
+    }
+
+    public Page<TransferDto> getNonTransferredProducts(Pageable pageable, int days) {
+        Page<TransferProjection> data = stockTransferDetailRepository.nonTransferDetailByDate(pageable,days);
+
+        return data.map(p->new TransferDto(
+                p.getSourceWarehouse(),
+                p.getDestinationWarehouse(),
+                p.getProductId(),
                 p.getProductName(),
                 p.getQuantity(),
                 p.getMovementDate()

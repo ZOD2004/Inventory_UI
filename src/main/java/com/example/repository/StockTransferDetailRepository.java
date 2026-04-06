@@ -31,5 +31,35 @@ public interface StockTransferDetailRepository extends JpaRepository<StockTransf
             countQuery = "SELECT count(*) FROM task_stock_movements mov WHERE mov.movement_date >= DATE_SUB(CURRENT_DATE(), INTERVAL :days DAY)",
             nativeQuery = true)
         Page<TransferProjection> transferDetailByDate(Pageable pageable, @Param("days") int days);
+
+
+    @Query(value = """
+    SELECT 
+        p.product_id AS productId, 
+        p.product_name AS productName
+    FROM task_products p
+    WHERE NOT EXISTS (
+        SELECT 1
+        FROM task_stock_transfer_details td
+        JOIN task_stock_movements sm 
+            ON td.movement_id = sm.movement_id
+        WHERE td.product_id = p.product_id
+        AND sm.movement_date > DATE_SUB(CURRENT_DATE(), INTERVAL :days DAY)
+    )
+    """,
+            countQuery = """
+    SELECT COUNT(*)
+    FROM task_products p
+    WHERE NOT EXISTS (
+        SELECT 1
+        FROM task_stock_transfer_details td
+        JOIN task_stock_movements sm 
+            ON td.movement_id = sm.movement_id
+        WHERE td.product_id = p.product_id
+        AND sm.movement_date > DATE_SUB(CURRENT_DATE(), INTERVAL :days DAY)
+    )
+    """,
+            nativeQuery = true)
+    Page<TransferProjection> nonTransferDetailByDate(Pageable pageable, @Param("days") int days);
 }
 

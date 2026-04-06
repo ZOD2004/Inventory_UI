@@ -9,4 +9,5 @@ public interface TransferProjection {
     String getProductName();
     Long getQuantity();
     LocalDate getMovementDate();
+    Long getProductId();
 }

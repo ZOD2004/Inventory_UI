@@ -2,21 +2,17 @@ package com.example.ui;
 
 import com.example.dto.StockSummary;
 import com.example.service.DashBoardService;
-import com.example.ui.util.RefreshBotton;
+import com.example.ui.util.RefreshButton;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.H1;
-import com.vaadin.flow.component.icon.Icon;
-import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 
-import java.time.LocalDateTime;
-
 @Route(value = "dashboard", layout = MainLayout.class)
 @PageTitle("DashBoard")
-public class MainPage extends VerticalLayout implements RefreshBotton {
+public class MainPage extends VerticalLayout implements RefreshButton {
     private DashBoardService dashBoardService;
 
     Button refreshButton;

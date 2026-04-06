@@ -3,7 +3,7 @@ package com.example.ui;
 import com.example.dto.InventoryNode;
 import com.example.dto.ProductReorderNode;
 import com.example.service.CurrentStockService;
-import com.example.ui.util.RefreshBotton;
+import com.example.ui.util.RefreshButton;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.dependency.CssImport;
 import com.vaadin.flow.component.grid.GridVariant;
@@ -13,7 +13,6 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.treegrid.TreeGrid;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
-import com.vaadin.flow.theme.Theme;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.LinkedHashMap;
@@ -23,7 +22,7 @@ import java.util.Map;
 @Route(value = "stock/current", layout = MainLayout.class)
 @PageTitle("Current-Stocks")
 @CssImport("./themes/my-theme/styles.css")
-public class CurrentStock extends VerticalLayout implements RefreshBotton {
+public class CurrentStock extends VerticalLayout implements RefreshButton {
 
     TreeGrid<InventoryNode>treeGrid = new TreeGrid<>();
     Map<Long, InventoryNode> warehouseMap = new LinkedHashMap<>();

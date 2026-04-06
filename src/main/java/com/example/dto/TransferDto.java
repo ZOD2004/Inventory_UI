@@ -12,6 +12,7 @@ import java.time.LocalDate;
 public class TransferDto {
     String sourceWarehouse;
     String destinationWarehouse;
+    Long productId;
     String productName;
     Long quantity;
     LocalDate movementDate;
