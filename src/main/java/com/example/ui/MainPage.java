@@ -35,6 +35,7 @@ public class MainPage extends VerticalLayout implements RefreshButton {
         grid.setItems(query -> {
             int currentPage = query.getOffset() / query.getLimit();
             int pageSize = query.getLimit();
+            // added comment for git
             return dashBoardService.getStockSummary(currentPage,pageSize,query.getSortOrders()).stream();
         });
     }
