@@ -27,28 +27,21 @@ public class MainLayout extends AppLayout {
         SideNavItem inventory = new SideNavItem("Inventory");
         inventory.setPrefixComponent(VaadinIcon.PACKAGE.create());
         inventory.addItem(new SideNavItem("Current Stock", "/stock/current"));
+        inventory.addItem(new SideNavItem("Multi-warehouse", "/stock/multi-warehouse"));
         nav.addItem(inventory);
 
 
         SideNavItem movements = new SideNavItem("Multi-Warehouse Movements");
         movements.setPrefixComponent(VaadinIcon.TRUCK.create());
         movements.addItem(new SideNavItem("Transfers", "/movements/transfers"));
-        movements.addItem(new SideNavItem("Frequent Products", "/movements/frequent"));
         movements.addItem(new SideNavItem("No Movement", "/movements/dead"));
         nav.addItem(movements);
 
 
-        SideNavItem adjustments = new SideNavItem("Adjustments");
-        adjustments.setPrefixComponent(VaadinIcon.EDIT.create());
-        adjustments.addItem(new SideNavItem("Adjustments", "/adjustments/all"));
-        adjustments.addItem(new SideNavItem("Negative Stock", "/adjustments/negative"));
-        nav.addItem(adjustments);
-
-
-        SideNavItem insights = new SideNavItem("Insights");
-        insights.setPrefixComponent(VaadinIcon.CHART_LINE.create());
-        insights.addItem(new SideNavItem("Dead Stock", "/insights/dead"));
-        insights.addItem(new SideNavItem("Received Not Issued", "/insights/pending"));
-        nav.addItem(insights);
+//        SideNavItem adjustments = new SideNavItem("Adjustments");
+//        adjustments.setPrefixComponent(VaadinIcon.EDIT.create());
+//        adjustments.addItem(new SideNavItem("Adjustments", "/adjustments/all"));
+//        adjustments.addItem(new SideNavItem("Negative Stock", "/adjustments/negative"));
+//        nav.addItem(adjustments);
     }
 }

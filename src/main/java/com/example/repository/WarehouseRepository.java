@@ -1,7 +1,10 @@
 package com.example.repository;
 
-import com.example.dto.ProductReorderNode;
+import com.example.dto.projection.MultiWarehouseProjection;
+import com.example.dto.projection.ProductReorderNode;
 import com.example.entity.Warehouses;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -42,5 +45,64 @@ public interface WarehouseRepository extends JpaRepository<Warehouses,Long> {
             "JOIN task_stock_balances b ON p.product_id = b.product_id",
             nativeQuery = true)
     List<ProductReorderNode> getReorderQuantity();
+
+    @Query(value = """
+    SELECT 
+        p.product_id AS productId,
+        p.product_name AS productName,
+        COUNT(DISTINCT rt.warehouse_id) AS activeWarehouses,
+        SUM(rt.current_qty) AS totalStock
+    FROM (
+        SELECT product_id, warehouse_id, quantity AS current_qty 
+        FROM task_stock_balances
+
+        UNION ALL 
+
+        SELECT td.product_id, sm.source_warehouse_id AS warehouse_id, -td.quantity 
+        FROM task_stock_transfer_details td
+        JOIN task_stock_movements sm 
+            ON td.movement_id = sm.movement_id
+
+        UNION ALL 
+
+        SELECT td.product_id, sm.dest_warehouse_id AS warehouse_id, td.quantity 
+        FROM task_stock_transfer_details td
+        JOIN task_stock_movements sm 
+            ON td.movement_id = sm.movement_id
+    ) rt
+    JOIN task_products p ON p.product_id = rt.product_id
+    GROUP BY p.product_id, p.product_name
+    HAVING COUNT(DISTINCT rt.warehouse_id) > 1
+       AND SUM(rt.current_qty) > 0
+    """,
+            countQuery = """
+    SELECT COUNT(*) FROM (
+        SELECT p.product_id
+        FROM (
+            SELECT product_id, warehouse_id, quantity AS current_qty 
+            FROM task_stock_balances
+
+            UNION ALL 
+
+            SELECT td.product_id, sm.source_warehouse_id AS warehouse_id, -td.quantity 
+            FROM task_stock_transfer_details td
+            JOIN task_stock_movements sm 
+                ON td.movement_id = sm.movement_id
+
+            UNION ALL 
+
+            SELECT td.product_id, sm.dest_warehouse_id AS warehouse_id, td.quantity 
+            FROM task_stock_transfer_details td
+            JOIN task_stock_movements sm 
+                ON td.movement_id = sm.movement_id
+        ) rt
+        JOIN task_products p ON p.product_id = rt.product_id
+        GROUP BY p.product_id
+        HAVING COUNT(DISTINCT rt.warehouse_id) > 1
+           AND SUM(rt.current_qty) > 0
+    ) count_table
+    """,
+            nativeQuery = true)
+    Page<MultiWarehouseProjection> getMultiWarehouseProducts(Pageable pageable);
 }
 

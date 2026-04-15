@@ -1,4 +1,5 @@
 package com.example.entity;
+import com.example.dto.projection.InventoryItem;
 import jakarta.persistence.*;
 import lombok.Data;
 import java.time.LocalDate;
@@ -6,7 +7,7 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "ui_products")
 @Data
-public class Products implements InventoryItem{
+public class Products implements InventoryItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long productId;

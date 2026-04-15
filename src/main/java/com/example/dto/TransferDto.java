@@ -16,4 +16,8 @@ public class TransferDto {
     String productName;
     Long quantity;
     LocalDate movementDate;
+    public TransferDto(String productName,Long productId){
+        this.productId = productId;
+        this.productName = productName;
+    }
 }

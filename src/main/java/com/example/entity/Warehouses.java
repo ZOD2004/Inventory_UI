@@ -1,11 +1,12 @@
 package com.example.entity;
+import com.example.dto.projection.InventoryItem;
 import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
 @Table(name = "ui_warehouses")
 @Data
-public class Warehouses implements InventoryItem{
+public class Warehouses implements InventoryItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long warehouseId;

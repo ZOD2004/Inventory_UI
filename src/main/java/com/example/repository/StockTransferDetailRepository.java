@@ -1,6 +1,6 @@
 package com.example.repository;
 
-import com.example.dto.TransferProjection;
+import com.example.dto.projection.TransferProjection;
 import com.example.entity.StockTransferDetails;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -26,11 +26,15 @@ public interface StockTransferDetailRepository extends JpaRepository<StockTransf
         JOIN task_warehouses sw ON sw.warehouse_id = mov.source_warehouse_id
         JOIN task_warehouses dw ON dw.warehouse_id = mov.dest_warehouse_id
         JOIN task_products p ON p.product_id = tran.product_id
-        WHERE mov.movement_date >= DATE_SUB(CURRENT_DATE(), INTERVAL :days DAY)
+            WHERE (:days IS NULL
+               OR mov.movement_date >= DATE_SUB(CURRENT_DATE(), INTERVAL :days DAY))
         """,
-            countQuery = "SELECT count(*) FROM task_stock_movements mov WHERE mov.movement_date >= DATE_SUB(CURRENT_DATE(), INTERVAL :days DAY)",
+            countQuery = """
+    SELECT count(*) FROM task_stock_movements mov 
+    WHERE (:days IS NULL OR mov.movement_date >= DATE_SUB(CURRENT_DATE(), INTERVAL :days DAY))
+    """,
             nativeQuery = true)
-        Page<TransferProjection> transferDetailByDate(Pageable pageable, @Param("days") int days);
+        Page<TransferProjection> transferDetailByDate(Pageable pageable, @Param("days") Integer days);
 
 
     @Query(value = """
@@ -44,7 +48,8 @@ public interface StockTransferDetailRepository extends JpaRepository<StockTransf
         JOIN task_stock_movements sm 
             ON td.movement_id = sm.movement_id
         WHERE td.product_id = p.product_id
-        AND sm.movement_date > DATE_SUB(CURRENT_DATE(), INTERVAL :days DAY)
+        AND (:days IS NULL
+             OR sm.movement_date > DATE_SUB(CURRENT_DATE(), INTERVAL :days DAY))
     )
     """,
             countQuery = """
@@ -56,10 +61,11 @@ public interface StockTransferDetailRepository extends JpaRepository<StockTransf
         JOIN task_stock_movements sm 
             ON td.movement_id = sm.movement_id
         WHERE td.product_id = p.product_id
-        AND sm.movement_date > DATE_SUB(CURRENT_DATE(), INTERVAL :days DAY)
+        AND (:days IS NULL 
+             OR sm.movement_date > DATE_SUB(CURRENT_DATE(), INTERVAL :days DAY))
     )
     """,
             nativeQuery = true)
-    Page<TransferProjection> nonTransferDetailByDate(Pageable pageable, @Param("days") int days);
+    Page<TransferProjection> nonTransferDetailByDate(Pageable pageable, @Param("days") Integer days);
 }
 

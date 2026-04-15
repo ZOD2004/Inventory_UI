@@ -1,7 +1,7 @@
 package com.example.ui;
 
 import com.example.dto.InventoryNode;
-import com.example.dto.ProductReorderNode;
+import com.example.dto.projection.ProductReorderNode;
 import com.example.service.CurrentStockService;
 import com.example.ui.util.RefreshButton;
 import com.vaadin.flow.component.button.Button;
@@ -135,7 +135,15 @@ public class CurrentStock extends VerticalLayout implements RefreshButton{
                         return String.valueOf(node.getCurrentStock());
                     }
                 })
-                .setHeader("Capacity / Stock");
+                .setHeader("Capacity / Stock")
+                .setSortable(true)
+                .setComparator((node1, node2) -> {
+                    if (node1.getIsWarehouse() && node2.getIsWarehouse()) {
+                        return node1.getTotalOccupied().compareTo(node2.getTotalOccupied());
+                    } else {
+                        return node1.getCurrentStock().compareTo(node2.getCurrentStock());
+                    }
+                });
         treeGrid.addThemeVariants(GridVariant.AURA_ROW_STRIPES);
     }
 
