@@ -1,14 +1,31 @@
-/target/
-.idea/
-.vscode/
-.settings
-.project
-.classpath
+# ===== Java / Spring Boot =====
+target/
+*.log
 
-*.iml
-.DS_Store
-
-# The following files are generated/updated by vaadin-maven-plugin
+# ===== Vaadin / Frontend =====
 node_modules/
 src/main/frontend/generated/
+frontend/generated/
 vite.generated.ts
+.vite/
+
+# ===== IDEs =====
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+*.iml
+
+# ===== OS files =====
+.DS_Store
+Thumbs.db
+
+# ===== Environment =====
+.env
+
+# ===== Build outputs =====
+dist/
+build/
+
+application.properties

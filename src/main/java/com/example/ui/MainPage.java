@@ -52,7 +52,6 @@ public class MainPage extends VerticalLayout implements RefreshButton {
 
         grid.addColumn(StockSummary::getInitialBalance)
                 .setHeader("initialBalance");
-
         grid.addColumn(StockSummary::getAdjustment)
                 .setHeader("After Adjustment");
 
@@ -60,5 +59,4 @@ public class MainPage extends VerticalLayout implements RefreshButton {
                 .setHeader("currentStock")
                 .setSortProperty("currentStock");
     }
-
 }

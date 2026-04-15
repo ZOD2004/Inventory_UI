@@ -37,11 +37,5 @@ public class MainLayout extends AppLayout {
         movements.addItem(new SideNavItem("No Movement", "/movements/dead"));
         nav.addItem(movements);
 
-
-//        SideNavItem adjustments = new SideNavItem("Adjustments");
-//        adjustments.setPrefixComponent(VaadinIcon.EDIT.create());
-//        adjustments.addItem(new SideNavItem("Adjustments", "/adjustments/all"));
-//        adjustments.addItem(new SideNavItem("Negative Stock", "/adjustments/negative"));
-//        nav.addItem(adjustments);
     }
 }
