@@ -8,11 +8,9 @@ import com.vaadin.flow.router.RouterLink;
 
 public class MainLayout extends AppLayout {
     public MainLayout() {
-        // Create the header
         H1 logo = new H1("My Spring App");
-        addToNavbar(new DrawerToggle(), logo); // DrawerToggle is the hamburger menu
+        addToNavbar(new DrawerToggle(), logo);
 
-        // Create the sidebar navigation
         VerticalLayout sideMenu = new VerticalLayout(
                 new RouterLink("Home", HomeView.class)
         );

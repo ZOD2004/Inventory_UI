@@ -142,9 +142,8 @@ public class WarehouseTransfer extends VerticalLayout implements RefreshButton, 
 
             grid.setItems(query -> {
                 Pageable pageable = VaadinSpringDataHelpers.toSpringPageRequest(query);
-                // fetch call back and count all back
                 return warehouseTransferService
-                        .getNonTransferredProducts(pageable,currentSearchValue)
+                            .getNonTransferredProducts(pageable,currentSearchValue)
                         .stream();
             });
         } else {

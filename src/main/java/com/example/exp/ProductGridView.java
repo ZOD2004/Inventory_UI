@@ -13,7 +13,7 @@ import com.vaadin.flow.router.Route;
 @Route("exp3")
 public class ProductGridView extends VerticalLayout {
 
-    public ProductGridView(PersonRepo personRepo) {
+    public ProductGridView(PersonRepository personRepo) {
 
         Grid<Person> grid = new Grid<>(Person.class, false);
 

@@ -20,13 +20,7 @@ public class DashBoardService {
         this.stockBalanceRepository = stockBalanceRepository;
     }
 
-    public Page<StockSummary> getStockSummary(int currentPage, int pageSize, List<QuerySortOrder> sortOrders){
-        List<Sort.Order> orders = sortOrders.stream()
-                .map(order -> order.getDirection() == SortDirection.ASCENDING
-                        ? Sort.Order.asc(order.getSorted())
-                        : Sort.Order.desc(order.getSorted()))
-                .toList();
-        Pageable pageable = PageRequest.of(currentPage, pageSize,Sort.by(orders));
+    public Page<StockSummary> getStockSummary(Pageable pageable) {
         return stockBalanceRepository.getStockSummary(pageable);
     }
 

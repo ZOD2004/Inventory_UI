@@ -30,9 +30,7 @@ public class CurrentStockService {
 
 
     public Page<MultiWarehouseDto> getMultiWarehouseProducts(Pageable pageable) {
-
         Page<MultiWarehouseProjection> page = warehouseRepository.getMultiWarehouseProducts(pageable);
-
         return page.map(p -> new MultiWarehouseDto(
                 p.getProductId(),
                 p.getProductName(),

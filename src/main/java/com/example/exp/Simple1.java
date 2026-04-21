@@ -12,7 +12,7 @@ import com.vaadin.flow.router.Route;
 @Route("exp1")
 public class Simple1 extends VerticalLayout {
 
-    public Simple1(PersonRepo personRepo) {
+    public Simple1(PersonRepository personRepo) {
 
         Grid<Person> grid = new Grid<>(Person.class, false);
 
