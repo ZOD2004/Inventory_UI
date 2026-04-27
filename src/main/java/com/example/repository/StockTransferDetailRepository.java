@@ -21,16 +21,16 @@ public interface StockTransferDetailRepository extends JpaRepository<StockTransf
             p.product_name AS productName, 
             tran.quantity AS quantity,
             mov.movement_date AS movementDate
-        FROM task_stock_movements mov
-        JOIN task_stock_transfer_details tran ON mov.movement_id = tran.movement_id
-        JOIN task_warehouses sw ON sw.warehouse_id = mov.source_warehouse_id
-        JOIN task_warehouses dw ON dw.warehouse_id = mov.dest_warehouse_id
-        JOIN task_products p ON p.product_id = tran.product_id
+        FROM ui_stock_movements mov
+        JOIN ui_stock_transfer_details tran ON mov.movement_id = tran.movement_id
+        JOIN ui_warehouses sw ON sw.warehouse_id = mov.source_warehouse_id
+        JOIN ui_warehouses dw ON dw.warehouse_id = mov.dest_warehouse_id
+        JOIN ui_products p ON p.product_id = tran.product_id
             WHERE (:days IS NULL
                OR mov.movement_date >= DATE_SUB(CURRENT_DATE(), INTERVAL :days DAY))
         """,
             countQuery = """
-    SELECT count(*) FROM task_stock_movements mov 
+    SELECT count(*) FROM ui_stock_movements mov 
     WHERE (:days IS NULL OR mov.movement_date >= DATE_SUB(CURRENT_DATE(), INTERVAL :days DAY))
     """,
             nativeQuery = true)
@@ -41,11 +41,11 @@ public interface StockTransferDetailRepository extends JpaRepository<StockTransf
     SELECT 
         p.product_id AS productId, 
         p.product_name AS productName
-    FROM task_products p
+    FROM ui_products p
     WHERE NOT EXISTS (
         SELECT 1
-        FROM task_stock_transfer_details td
-        JOIN task_stock_movements sm 
+        FROM ui_stock_transfer_details td
+        JOIN ui_stock_movements sm 
             ON td.movement_id = sm.movement_id
         WHERE td.product_id = p.product_id
         AND (:days IS NULL
@@ -54,11 +54,11 @@ public interface StockTransferDetailRepository extends JpaRepository<StockTransf
     """,
             countQuery = """
     SELECT COUNT(*)
-    FROM task_products p
+    FROM ui_products p
     WHERE NOT EXISTS (
         SELECT 1
-        FROM task_stock_transfer_details td
-        JOIN task_stock_movements sm 
+        FROM ui_stock_transfer_details td
+        JOIN ui_stock_movements sm 
             ON td.movement_id = sm.movement_id
         WHERE td.product_id = p.product_id
         AND (:days IS NULL 

@@ -23,5 +23,4 @@ public class DashBoardService {
     public Page<StockSummary> getStockSummary(Pageable pageable) {
         return stockBalanceRepository.getStockSummary(pageable);
     }
-
 }

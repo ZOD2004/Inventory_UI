@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface StockBalanceRepository extends JpaRepository<StockBalances, StockBalances.StockId> {
@@ -19,7 +20,7 @@ public interface StockBalanceRepository extends JpaRepository<StockBalances, Sto
             warehouse_id,
             product_id,
             CAST(SUM(quantity) AS SIGNED) AS total_adjustment_qty
-        FROM task_stock_adjustments
+        FROM ui_stock_adjustments
         GROUP BY warehouse_id, product_id
     )
     SELECT
@@ -35,9 +36,9 @@ public interface StockBalanceRepository extends JpaRepository<StockBalances, Sto
             AS SIGNED
         ) AS currentStock
 
-    FROM task_stock_balances sb
-    JOIN task_warehouses w ON sb.warehouse_id = w.warehouse_id
-    JOIN task_products p ON sb.product_id = p.product_id
+    FROM ui_stock_balances sb
+    JOIN ui_warehouses w ON sb.warehouse_id = w.warehouse_id
+    JOIN ui_products p ON sb.product_id = p.product_id
 
     LEFT JOIN adjustment_summary adj
         ON sb.warehouse_id = adj.warehouse_id
@@ -47,9 +48,11 @@ public interface StockBalanceRepository extends JpaRepository<StockBalances, Sto
     """,
             countQuery = """
         SELECT COUNT(*) 
-        FROM task_stock_balances
+        FROM ui_stock_balances
     """,
             nativeQuery = true)
     Page<StockSummary> getStockSummary(Pageable pageable);
+
+    Optional<StockBalances> findByIdWarehouseIdAndIdProductId(Long warehouseId, Long productId);
 }
 

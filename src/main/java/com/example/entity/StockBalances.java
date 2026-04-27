@@ -10,7 +10,6 @@ import java.util.Objects;
 @Table(name = "ui_stock_balances")
 @Data
 public class StockBalances {
-
     @Embeddable
     @Data
     public static class StockId{
@@ -36,7 +35,7 @@ public class StockBalances {
     }
 
     @EmbeddedId
-    private StockId id;
+    private StockId id = new StockId();
 
     @ManyToOne
     @MapsId("warehouseId")
